@@ -5,5 +5,26 @@
   command = "npm run build"
   publish = ".next"
 
+# linqswitch.xyz moved to linqswitch.com. Netlify runs these at the edge,
+# before the Next.js runtime, and passes paths and query strings through,
+# so old payment links and bookmarks land on the same page on .com.
+[[redirects]]
+  from = "https://linqswitch.xyz/*"
+  to = "https://linqswitch.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.linqswitch.xyz/*"
+  to = "https://linqswitch.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.linqswitch.com/*"
+  to = "https://linqswitch.com/:splat"
+  status = 301
+  force = true
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
