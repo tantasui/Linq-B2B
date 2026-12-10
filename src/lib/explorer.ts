@@ -14,6 +14,8 @@ const TX_URL_BY_NETWORK: Record<string, (hash: string) => string> = {
   bnb: (hash) => `https://bscscan.com/tx/${hash}`,
   tron: (hash) => `https://tronscan.org/#/transaction/${hash}`,
   stellar: (hash) => `https://stellar.expert/explorer/public/tx/${hash}`,
+  avalanche: (hash) => `https://snowtrace.io/tx/${hash}`,
+  monad: (hash) => `https://monadscan.com/tx/${hash}`,
 };
 
 /** Human name of the explorer a network's links point at, for link text. */
@@ -24,6 +26,8 @@ const EXPLORER_NAME_BY_NETWORK: Record<string, string> = {
   bnb: "BscScan",
   tron: "Tronscan",
   stellar: "Stellar Expert",
+  avalanche: "Snowtrace",
+  monad: "MonadScan",
 };
 
 /**

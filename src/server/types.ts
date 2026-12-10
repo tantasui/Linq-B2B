@@ -1,4 +1,4 @@
-export type StablecoinSymbol = "USDSUI" | "USDC" | "USDT";
+export type StablecoinSymbol = "USDSUI" | "USDC" | "USDT" | "AUSD";
 export type LinkMode = "open" | "fixed" | "static";
 export type LinkStatus = "active" | "paused" | "archived";
 export type OrderStatus =

@@ -7,6 +7,7 @@ const TOKEN_NAMES: Record<StablecoinSymbol, string> = {
   USDSUI: "USD SUI",
   USDC: "USD Coin",
   USDT: "Tether USD",
+  AUSD: "Agora USD",
 };
 
 // Sui move-types are the only on-chain contract identifiers we hardcode; other
