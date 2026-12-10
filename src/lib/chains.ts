@@ -11,8 +11,8 @@ import type { StablecoinSymbol } from "@/lib/payment-data";
  * - `linqNetwork` is the exact string sent to Linq. It is kept separate from the
  *   canonical `id` so the wire value can be adjusted in ONE place if Linq expects
  *   a different identifier (e.g. "bsc" vs "bnb") without touching the rest of the app.
- * - USDSUI is a Sui-native coin and only exists on Sui. Every other chain offers
- *   USDC only. This is enforced by `tokens` per chain.
+ * - USDSUI is a Sui-native coin and only exists on Sui, and AUSD is offered on
+ *   Monad only. Each chain's coins are enforced by `tokens` per chain.
  * - Dynamic (wallet auth) has connectors for Sui, EVM and Solana only. Tron has no
  *   embedded connector, so merchants cannot hold embedded Tron wallets
  *   (`hasWalletConnector: false`); Tron is payer-deposit + external-address only.
@@ -139,6 +139,35 @@ export const CHAINS: ChainConfig[] = [
     color: "#EF0027",
     enabled: true,
   },
+  {
+    id: "avalanche",
+    name: "Avalanche C-Chain",
+    shortName: "AVAX",
+    family: "evm",
+    // Circle native USDC and Tether USDt on the C-Chain only. Bridged USDC.e
+    // is not counted as payment by Linq.
+    tokens: ["USDC", "USDT"],
+    linqNetwork: "avalanche",
+    // No Dynamic connector is configured for it: payer-deposit and external
+    // refund address only, like Tron.
+    hasWalletConnector: false,
+    addressPattern: /^0x[a-fA-F0-9]{40}$/,
+    color: "#E84142",
+    enabled: true,
+  },
+  {
+    id: "monad",
+    name: "Monad",
+    shortName: "MON",
+    family: "evm",
+    // Circle native USDC and Agora AUSD. MON itself is not a payment.
+    tokens: ["USDC", "AUSD"],
+    linqNetwork: "monad",
+    hasWalletConnector: false,
+    addressPattern: /^0x[a-fA-F0-9]{40}$/,
+    color: "#836EF9",
+    enabled: true,
+  },
 ];
 
 export function normalizeNetworkKey(network?: string) {
@@ -162,6 +191,12 @@ const NETWORK_ALIASES: Record<string, string> = {
   xlm: "stellar",
   "stellar-mainnet": "stellar",
   pubnet: "stellar",
+  avax: "avalanche",
+  "avalanche-c": "avalanche",
+  "avalanche-c-chain": "avalanche",
+  "avax-c": "avalanche",
+  mon: "monad",
+  "monad-mainnet": "monad",
 };
 
 export function getChain(network?: string): ChainConfig | undefined {
@@ -220,5 +255,7 @@ export function linqCoinFlags(network: string): Record<string, boolean> {
     bsc: key === "bsc",
     tron: key === "tron",
     stellar: key === "stellar",
+    avalanche: key === "avalanche",
+    monad: key === "monad",
   };
 }

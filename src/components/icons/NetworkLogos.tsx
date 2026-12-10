@@ -32,6 +32,8 @@ const NETWORK_FILES: Record<string, string> = {
 /** Chains with no local brand SVG yet. */
 const REMOTE_LOGOS: Record<string, string> = {
   stellar: "https://cryptologos.cc/logos/stellar-xlm-logo.png",
+  avalanche: "https://cryptologos.cc/logos/avalanche-avax-logo.png",
+  monad: "https://coin-images.coingecko.com/coins/images/38927/large/mon.png",
 };
 
 export function networkLogoSrc(network?: string) {

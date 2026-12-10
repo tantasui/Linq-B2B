@@ -1,7 +1,7 @@
 import type { OrderStatus } from "@/server/types";
 
 export type FiatCurrency = "NGN" | "USD";
-export type StablecoinSymbol = "USDSUI" | "USDC" | "USDT";
+export type StablecoinSymbol = "USDSUI" | "USDC" | "USDT" | "AUSD";
 export type PaymentMode = "open" | "fixed";
 
 /** The one copy of order-status wording — the receipt UI and the emailed/PDF invoice both read from here. */

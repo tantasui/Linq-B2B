@@ -29,6 +29,8 @@ export function coinTypeForToken(token: StablecoinSymbol): string {
 function linqCoinId(token: StablecoinSymbol): string {
   if (token === "USDC") return "usdc";
   if (token === "USDT") return "usdt";
+  // Agora AUSD, Monad only. Without this line it fell through to "usdsui".
+  if (token === "AUSD") return "ausd";
   return "usdsui";
 }
 
